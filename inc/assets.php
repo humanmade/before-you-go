@@ -14,7 +14,7 @@ use Before_You_Go\Post_Types\BYG_Page;
 /**
  * Connect namespace functions to actions and hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	if ( ! function_exists( 'Asset_Loader\\enqueue_asset' ) ) {
 		trigger_error( 'Before You Go plugin expects humanmade/asset-loader to be installed and active' );
 		return;
@@ -29,7 +29,7 @@ function bootstrap() : void {
  *
  * @return string
  */
-function byg_script() : string {
+function byg_script(): string {
 
 	$byg_config = BYG_Page\get_byg_pages();
 
@@ -57,8 +57,8 @@ function byg_script() : string {
  *
  * @return void
  */
-function enqueue_frontend_scripts() : void {
-	$frontend_asset_file = include( plugin_dir_path( __DIR__ ) . 'build/frontend.asset.php' );
+function enqueue_frontend_scripts(): void {
+	$frontend_asset_file = include plugin_dir_path( __DIR__ ) . 'build/frontend.asset.php';
 
 	wp_register_script(
 		'byg-frontend',
@@ -77,8 +77,8 @@ function enqueue_frontend_scripts() : void {
  *
  * @return void
  */
-function enqueue_block_editor_assets() : void {
-	$editor_asset_file = include( plugin_dir_path( __DIR__ ) . 'build/editor.asset.php' );
+function enqueue_block_editor_assets(): void {
+	$editor_asset_file = include plugin_dir_path( __DIR__ ) . 'build/editor.asset.php';
 
 	wp_register_script(
 		'byg-editor',

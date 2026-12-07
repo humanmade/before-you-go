@@ -15,7 +15,7 @@
         "altis/aws-analytics": "^4.6"
     },
     "require-dev": {
-        "humanmade/coding-standards": "^1.1.0",
+        "humanmade/coding-standards": "^2.5",
         "staabm/annotate-pull-request-from-checkstyle": "^1.8"
     },
     "scripts": {
