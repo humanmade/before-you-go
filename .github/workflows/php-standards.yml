@@ -8,6 +8,7 @@ on:
       - '**.php'
       - 'composer.json'
       - 'composer.lock'
+      - 'phpcs.xml'
   pull_request:
     branches:
       - '**'
@@ -15,6 +16,7 @@ on:
       - '**.php'
       - 'composer.json'
       - 'composer.lock'
+      - 'phpcs.xml'
 
 jobs:
   build:
@@ -27,10 +29,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Paths filters
-        uses: dorny/paths-filter@v2
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: paths
         with:
           filters: |
