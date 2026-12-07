@@ -23,9 +23,9 @@
     "block-editor"
   ],
   "scripts": {
-    "test": "wp-scripts test-unit-js --passWithNoTests",
+    "test": "wp-scripts test-unit-jest --passWithNoTests",
     "lint": "npm run eslint; npm run phpcs",
-    "eslint": "wp-scripts lint-js src .eslintrc.js",
+    "eslint": "wp-scripts lint-js src eslint.config.js",
     "phpcs": "composer phpcs",
     "start": "wp-scripts start",
     "build": "wp-scripts build",
@@ -34,9 +34,12 @@
     "bump:major": "bump major --commit 'Prepare v%s release' package.json README.md plugin.php"
   },
   "devDependencies": {
-    "@humanmade/block-editor-components": "^0.10.0",
-    "@wordpress/jest-preset-default": "^12.19.0",
-    "@wordpress/scripts": "^30.12.0",
+    "@humanmade/block-editor-components": "^0.12.0",
+    "@wordpress/eslint-plugin": "^29.0.0",
+    "@wordpress/i18n": "^7.3.0",
+    "@wordpress/jest-preset-default": "^14.2.0",
+    "@wordpress/scripts": "^37.3.0",
+    "globals": "^17.15.0",
     "lodash.throttle": "^4.1.1",
     "version-bump-prompt": "^6.1.0"
   }
