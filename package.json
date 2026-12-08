@@ -23,7 +23,7 @@
     "block-editor"
   ],
   "scripts": {
-    "test": "wp-scripts test-unit-jest --passWithNoTests",
+    "test": "wp-scripts test-unit-jest",
     "lint": "npm run eslint; npm run phpcs",
     "eslint": "wp-scripts lint-js src eslint.config.js",
     "phpcs": "composer phpcs",
@@ -35,6 +35,7 @@
   },
   "devDependencies": {
     "@humanmade/block-editor-components": "^0.12.0",
+    "@wordpress/babel-preset-default": "^10.3.0",
     "@wordpress/eslint-plugin": "^29.0.0",
     "@wordpress/i18n": "^7.3.0",
     "@wordpress/jest-preset-default": "^14.2.0",
