@@ -96,10 +96,6 @@ describe( 'injectPage', () => {
 
 describe( 'popstate handler', () => {
 	/**
-	 *
-	 * @param win
-	 */
-	/**
 	 * Get the popstate listener registered by injectPage.
 	 *
 	 * @param {Object} win Stubbed window.
