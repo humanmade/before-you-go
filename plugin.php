@@ -5,6 +5,7 @@
  * Author: Human Made
  * Author URI: https://humanmade.com
  * Version: 0.0.1
+ * Requires at least: 6.6
  */
 
 namespace Before_You_Go;
