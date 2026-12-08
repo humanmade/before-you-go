@@ -7,7 +7,7 @@ import { components as altisComponents } from '@altis/analytics';
 import { useMeta } from '@humanmade/block-editor-components';
 
 import { useSelect } from '@wordpress/data';
-import { PluginDocumentSettingPanel } from '@wordpress/edit-post';
+import { PluginDocumentSettingPanel } from '@wordpress/editor';
 import { __ } from '@wordpress/i18n';
 import { registerPlugin, unregisterPlugin } from '@wordpress/plugins';
 

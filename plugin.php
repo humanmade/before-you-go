@@ -4,7 +4,8 @@
  * Description: Editorial tool to show offers or recirculation prompts as a reader exits the site.
  * Author: Human Made
  * Author URI: https://humanmade.com
- * Version: 0.0.1
+ * Version: 0.1.0
+ * Requires at least: 6.6
  */
 
 namespace Before_You_Go;
