@@ -17,10 +17,10 @@ Use the Node version in `.nvmrc`.
 
 Built files are not committed to `main` or `develop`. GitHub Actions builds each push and commits the result to a matching release branch:
 
-| Source branch | Built branch |
-|---|---|
-| `main` | `release` |
-| `develop` | `release-develop` |
+Source branch | Built branch
+------------- | -----------------
+`main`        | `release`
+`develop`     | `release-develop`
 
 Projects install the plugin from `release`, or from `release-develop` to test upcoming changes.
 
