@@ -83,7 +83,9 @@ function enqueue_block_editor_assets(): void {
 	wp_register_script(
 		'byg-editor',
 		plugins_url( 'build/editor.js', __DIR__ ),
-		$editor_asset_file['dependencies'],
+		// The Altis audience UI is consumed as a global via webpack externals,
+		// so the build cannot detect it as a script dependency.
+		array_merge( $editor_asset_file['dependencies'], [ 'altis-analytics-audience-ui' ] ),
 		$editor_asset_file['version']
 	);
 
