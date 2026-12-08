@@ -15,11 +15,6 @@ use Before_You_Go\Post_Types\BYG_Page;
  * Connect namespace functions to actions and hooks.
  */
 function bootstrap(): void {
-	if ( ! function_exists( 'Asset_Loader\\enqueue_asset' ) ) {
-		trigger_error( 'Before You Go plugin expects humanmade/asset-loader to be installed and active' );
-		return;
-	}
-
 	add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_frontend_scripts' );
 	add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\\enqueue_block_editor_assets' );
 }

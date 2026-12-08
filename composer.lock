@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f0562d6e203a570834c35d20dfcdf620",
+    "content-hash": "c8d5da6e3d0646cc5ec334d3abf7b5c7",
     "packages": [
         {
             "name": "altis/aws-analytics",
@@ -663,40 +663,6 @@
                 }
             ],
             "time": "2023-03-09T13:19:02+00:00"
-        },
-        {
-            "name": "humanmade/asset-loader",
-            "version": "v0.6.3",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/humanmade/asset-loader.git",
-                "reference": "fc0c62edcf7f54f783eaf9855aed3633a8811966"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/humanmade/asset-loader/zipball/fc0c62edcf7f54f783eaf9855aed3633a8811966",
-                "reference": "fc0c62edcf7f54f783eaf9855aed3633a8811966",
-                "shasum": ""
-            },
-            "require": {
-                "composer/installers": "^1.0 || ^2.0"
-            },
-            "require-dev": {
-                "10up/wp_mock": "^0.4.2",
-                "humanmade/coding-standards": "^1.1.0",
-                "phpunit/phpunit": "^7.5"
-            },
-            "type": "wordpress-plugin",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "description": "Utilities to seamlessly consume Webpack-bundled assets in WordPress themes & plugins.",
-            "support": {
-                "issues": "https://github.com/humanmade/asset-loader/issues",
-                "source": "https://github.com/humanmade/asset-loader/tree/v0.6.3"
-            },
-            "time": "2022-11-28T17:15:12+00:00"
         },
         {
             "name": "johnbillion/extended-cpts",
