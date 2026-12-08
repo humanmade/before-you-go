@@ -2,9 +2,9 @@
 	'dependencies' => array(
 		'react-jsx-runtime',
 		'wp-data',
-		'wp-edit-post',
+		'wp-editor',
 		'wp-i18n',
 		'wp-plugins'
 	),
-	'version' => '0aee2ff5f04a2b9a44a7'
+	'version' => 'b5e8ae2b0dbeb6aa83a0'
 );
