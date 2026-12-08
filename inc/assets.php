@@ -9,55 +9,34 @@ declare( strict_types=1 );
 
 namespace Before_You_Go\Assets;
 
-use Asset_Loader;
 use Before_You_Go\Post_Types\BYG_Page;
 
 /**
  * Connect namespace functions to actions and hooks.
  */
-function bootstrap() : void {
-	if ( ! function_exists( 'Asset_Loader\\enqueue_asset' ) ) {
-		trigger_error( 'Before You Go plugin expects humanmade/asset-loader to be installed and active' );
-		return;
-	}
-
+function bootstrap(): void {
 	add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_frontend_scripts' );
 	add_action( 'enqueue_block_editor_assets', __NAMESPACE__ . '\\enqueue_block_editor_assets' );
 }
 
 /**
- * Choose the appropriate manifest, based on whether the dev server is running.
+ * Load the generated asset file for a built script.
  *
- * @return string|null Manifest path, or null if no manifest found.
+ * @param string $name Script name within the build directory, without extension.
+ * @return array|null Asset dependencies and version, or null if the build is missing.
  */
-function get_manifest() : ?string {
-	$plugin_path = trailingslashit( plugin_dir_path( dirname( __FILE__, 1 ) ) );
+function get_asset_file( string $name ): ?array {
+	$asset_file_path = plugin_dir_path( __DIR__ ) . "build/$name.asset.php";
 
-	return Asset_Loader\Manifest\get_active_manifest( [
-		$plugin_path . 'build/development-asset-manifest.json',
-		$plugin_path . 'build/production-asset-manifest.json',
-	] );
-}
-
-/**
- * Use Asset_Loader to register scripts using the same function signature as wp_register_script.
- *
- * @param string   $handle       Script handle.
- * @param string   $asset        Name of script in asset manifest.
- * @param string[] $dependencies Array of script dependencies.
- */
-function register_build_asset( $handle, $asset, $dependencies = [] ) : void {
-	$manifest = get_manifest();
-
-	if ( empty( $manifest ) ) {
-		trigger_error( "No manifest available for $asset", E_USER_WARNING );
-		return;
+	if ( ! is_readable( $asset_file_path ) ) {
+		trigger_error(
+			esc_html( "Before You Go build file not found for $name. Run npm run build." ),
+			E_USER_WARNING
+		);
+		return null;
 	}
 
-	Asset_Loader\register_asset( $manifest, $asset, [
-		'handle' => $handle,
-		'dependencies' => $dependencies,
-	] );
+	return include $asset_file_path;
 }
 
 /**
@@ -65,7 +44,7 @@ function register_build_asset( $handle, $asset, $dependencies = [] ) : void {
  *
  * @return string
  */
-function byg_script() : string {
+function byg_script(): string {
 
 	$byg_config = BYG_Page\get_byg_pages();
 
@@ -93,11 +72,18 @@ function byg_script() : string {
  *
  * @return void
  */
-function enqueue_frontend_scripts() : void {
-	register_build_asset(
+function enqueue_frontend_scripts(): void {
+	$frontend_asset_file = get_asset_file( 'frontend' );
+
+	if ( ! $frontend_asset_file ) {
+		return;
+	}
+
+	wp_register_script(
 		'byg-frontend',
-		'before-you-go-frontend.js',
-		[]
+		plugins_url( 'build/frontend.js', __DIR__ ),
+		$frontend_asset_file['dependencies'],
+		$frontend_asset_file['version']
 	);
 
 	wp_add_inline_script( 'byg-frontend', byg_script() );
@@ -110,11 +96,20 @@ function enqueue_frontend_scripts() : void {
  *
  * @return void
  */
-function enqueue_block_editor_assets() : void {
-	register_build_asset(
+function enqueue_block_editor_assets(): void {
+	$editor_asset_file = get_asset_file( 'editor' );
+
+	if ( ! $editor_asset_file ) {
+		return;
+	}
+
+	wp_register_script(
 		'byg-editor',
-		'before-you-go-editor.js',
-		[ 'altis-analytics-audience-ui' ]
+		plugins_url( 'build/editor.js', __DIR__ ),
+		// The Altis audience UI is consumed as a global via webpack externals,
+		// so the build cannot detect it as a script dependency.
+		array_merge( $editor_asset_file['dependencies'], [ 'altis-analytics-audience-ui' ] ),
+		$editor_asset_file['version']
 	);
 
 	wp_enqueue_script( 'byg-editor' );

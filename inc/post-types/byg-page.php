@@ -14,11 +14,10 @@ const AUDIENCE_META_KEY = 'byg-audience';
 /**
  * Connect namespace functions to actions and hooks.
  */
-function bootstrap() : void {
+function bootstrap(): void {
 	add_action( 'init', __NAMESPACE__ . '\\register_type' );
 	add_filter( 'manage_byg-page_posts_columns', __NAMESPACE__ . '\\add_audience_column' );
 	add_action( 'manage_pages_custom_column', __NAMESPACE__ . '\\output_byg_page_audience', 10, 2 );
-
 }
 
 /**
@@ -131,7 +130,7 @@ function output_byg_page_audience( $column_name, $post_id ) {
  *
  * @return array|null Array containing permalinks and audience IDs for BYG pages.
  */
-function get_byg_pages() : ?array {
+function get_byg_pages(): ?array {
 	$byg_posts = get_posts( [
 		'post_type'   => POST_TYPE,
 		'numberposts' => 100,
