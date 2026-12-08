@@ -1,6 +1,5 @@
 {
   "name": "before-you-go-wordpress-plugin",
-  "version": "0.0.1",
   "private": true,
   "description": "Editorial tool to show offers or recirculation prompts as a reader exits the site.",
   "engines": {
