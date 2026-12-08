@@ -25,7 +25,7 @@
   "scripts": {
     "test": "wp-scripts test-unit-jest --passWithNoTests",
     "lint": "npm run eslint; npm run phpcs",
-    "eslint": "wp-scripts lint-js src eslint.config.js",
+    "eslint": "wp-scripts lint-js src eslint.config.js webpack.config.js",
     "phpcs": "composer phpcs",
     "start": "wp-scripts start",
     "build": "wp-scripts build",
