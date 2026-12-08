@@ -7,7 +7,7 @@ You create a Before You Go page and choose which Altis Analytics audience sees i
 ## Requirements
 
 - WordPress 6.6 or later.
-- [Altis Analytics](https://github.com/humanmade/aws-analytics) with at least one audience.
+- [Altis Analytics](https://github.com/humanmade/aws-analytics) 4.6 or a later 4.x release, with at least one audience. Composer installs it with the plugin.
 
 ## Install
 
@@ -27,11 +27,7 @@ Then activate **Before You Go** in **Plugins**.
 3. In the **Target Audience** panel of the document settings, choose the audience that sees the page.
 4. Publish the page.
 
-When a reader matches more than one audience, they get the first matching page. A reader gets a Before You Go page at most once per browser session.
-
-## Change when the page shows
-
-By default, the page shows to readers whose audience matches. To use your own rule, set `window.BYG.trigger` to a function before the page finishes loading. The function receives the `window.BYG` object, including `urls`, the list of Before You Go pages and their audiences. A custom trigger replaces the default behaviour completely, so it must also show the page itself.
+When a reader matches more than one audience, they get one of the matching pages. A reader gets a Before You Go page at most once per browser tab.
 
 ## Development
 
