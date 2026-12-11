@@ -2,7 +2,32 @@
 
 Editorial tool to show offers or recirculation prompts as a reader exits the site.
 
-Requires [Altis Analytics](https://github.com/humanmade/aws-analytics).
+You create a Before You Go page and choose which Altis Analytics audience sees it. When a reader in that audience presses the browser's back button, they land on that page instead of the previous site.
+
+## Requirements
+
+- WordPress 6.6 or later.
+- [Altis Analytics](https://github.com/humanmade/aws-analytics) 4.6 or a later 4.x release, with at least one audience. Composer installs it with the plugin.
+
+## Install
+
+The plugin isn't on Packagist. To install a built copy, add the repository to your site's Composer config and require the `release` branch, which holds the compiled scripts:
+
+```sh
+composer config repositories.before-you-go vcs https://github.com/humanmade/before-you-go
+composer require humanmade/before-you-go:dev-release
+```
+
+Then activate **Before You Go** in **Plugins**.
+
+## Create a Before You Go page
+
+1. In the dashboard, go to **Before You Go > Add New Before You Go page**.
+2. Write the page content.
+3. In the **Target Audience** panel of the document settings, choose the audience that sees the page.
+4. Publish the page.
+
+When a reader matches more than one audience, they get one of the matching pages. A reader gets a Before You Go page at most once per browser tab.
 
 ## Development
 
